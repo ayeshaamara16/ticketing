@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Pembeli - Music Fest 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="progress-container reveal">
+            <div class="step active"></div>
+            <div class="step active"></div>
+            <div class="step"></div>
+            <div class="step"></div>
+        </div>
+
+        <div class="reveal" style="animation-delay: 0.2s">
+            <h2 style="text-align: center; font-family: 'Poppins'; margin-bottom: 10px; font-size: 2rem;">Informasi Pengiriman Tiket</h2>
+            <p style="text-align: center; color: var(--text-gray); margin-bottom: 40px;">Pastikan data yang Anda masukkan sudah benar.</p>
+        </div>
+
+        <div class="glass form-card reveal" style="animation-delay: 0.4s">
+            <div id="order-summary" class="info-box">
+                <!-- Will be filled by JS -->
+                Loading pesanan...
+            </div>
+
+            <form id="buyer-form">
+                <div class="form-group">
+                    <label>Nama Lengkap (Sesuai KTP)</label>
+                    <input type="text" id="full_name" placeholder="Contoh: Ahmad Hidayat" required>
+                </div>
+                <div class="form-group">
+                    <label>Alamat Email</label>
+                    <input type="email" id="email" placeholder="contoh@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp / HP</label>
+                    <input type="tel" id="phone" placeholder="0812xxxxxxx" required>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 0.85rem; color: #888;">
+                        <input type="checkbox" checked required style="margin-top: 4px;">
+                        <span>Saya menyetujui Syarat & Ketentuan serta Kebijakan Privasi Music Fest 2026.</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 30px; padding: 18px;">
+                    Lanjut ke Pembayaran <i class="fas fa-credit-card" style="margin-left: 10px;"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="js/simulation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = Simulation.getAllData();
+            if (!data.ticket_category) {
+                window.location.href = 'tickets.html';
+                return;
+            }
+
+            document.getElementById('order-summary').innerHTML = `
+                <div style="display: flex; justify-content: space-between;">
+                    <span><strong>${data.ticket_category} Pass</strong> (x${data.ticket_qty})</span>
+                    <span style="color: var(--neon-blue); font-weight: 700;">Rp ${parseInt(data.total_amount).toLocaleString('id-ID')}</span>
+                </div>
+            `;
+
+            document.getElementById('buyer-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                Simulation.captureData({
+                    name: document.getElementById('full_name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value
+                });
+
+                window.location.href = 'payment.html';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+--- DATA LOG TRANSAKSI (MOCK PAYMENT TRANSACTION LOGS) ---
+Generated: 2026-05-19 09:00:00
+Total Records: 3
+
+[TRX_ID: MF2026-X8Y2D1]
+Timestamp: 2026-05-19 08:30:15
+Buyer Name: Budi Santoso
+Payment Method: DANA (081233445566)
+Amount: Rp 275.000 (VIP Pass x1)
+Payment Status: SUCCESS
+Virtual OTP Used: 554211
+Recipient Account: DANA Joko Susilo (081288776655)
+
+[TRX_ID: MF2026-K9P4M2]
+Timestamp: 2026-05-19 08:42:00
+Buyer Name: Siti Aminah
+Payment Method: GoPay (081999221133)
+Amount: Rp 145.000 (Festival x1)
+Payment Status: SUCCESS
+Virtual OTP Used: 887210
+Recipient Account: OVO Ani Mardiyanti (081922334455)
+
+[TRX_ID: MF2026-A1B9C3]
+Timestamp: 2026-05-19 08:55:18
+Buyer Name: Rian Pratama
+Payment Method: DANA (085677889900)
+Amount: Rp 75.000 (Regular Seating x1)
+Payment Status: SUCCESS
+Virtual OTP Used: 124890
+Recipient Account: DANA Joko Susilo (081288776655)

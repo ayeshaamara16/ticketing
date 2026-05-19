@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Tiket - Music Fest 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container" style="padding-bottom: 150px;">
+        <div class="reveal">
+            <h2 style="font-family: 'Poppins'; text-align: center; font-size: 2.5rem; margin-bottom: 10px;">Pilih Kategori Tiket</h2>
+            <p style="text-align: center; color: var(--text-gray); margin-bottom: 40px;">Temukan pengalaman terbaik Anda di Music Fest 2026.</p>
+        </div>
+
+        <div class="ticket-grid">
+            <!-- VIP -->
+            <div class="glass ticket-card reveal" style="animation-delay: 0.2s" onclick="selectTicket('VIP', 275000, this)">
+                <div class="live-badge" style="background: var(--neon-pink); color: #fff; margin-bottom: 10px;">TERLARIS</div>
+                <h3>VIP PASS</h3>
+                <div class="price">Rp 275.000</div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Barisan Paling Depan</li>
+                    <li><i class="fas fa-check"></i> Lounge & Buffet Eksklusif</li>
+                    <li><i class="fas fa-check"></i> Merchandise Resmi Pack</li>
+                    <li><i class="fas fa-check"></i> Jalur Masuk Khusus</li>
+                </ul>
+            </div>
+
+            <!-- Festival -->
+            <div class="glass ticket-card reveal" style="animation-delay: 0.4s" onclick="selectTicket('Festival', 145000, this)">
+                <h3>Festival</h3>
+                <div class="price">Rp 145.000</div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Standing Area</li>
+                    <li><i class="fas fa-check"></i> Akses Area Food Court</li>
+                    <li><i class="fas fa-check"></i> Standard Entry</li>
+                </ul>
+            </div>
+
+            <!-- Regular -->
+            <div class="glass ticket-card reveal" style="animation-delay: 0.6s" onclick="selectTicket('Regular', 75000, this)">
+                <h3>Regular Seating</h3>
+                <div class="price">Rp 75.000</div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Seated Area (Tribune)</li>
+                    <li><i class="fas fa-check"></i> Akses Standard</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="glass" style="margin-top: 40px; padding: 30px; max-width: 500px; margin-left: auto; margin-right: auto;">
+            <div class="form-group">
+                <label>Jumlah Tiket (Maks. 4)</label>
+                <input type="number" id="qty" value="1" min="1" max="4" oninput="calculateTotal()">
+            </div>
+        </div>
+    </div>
+
+    <div class="summary-bar">
+        <div>
+            <p style="font-size: 0.8rem; color: var(--text-gray);">Total Pembayaran</p>
+            <h2 id="display-total" style="color: var(--neon-blue);">Rp 0</h2>
+        </div>
+        <button onclick="proceedToBuyer()" class="btn btn-primary">Lanjut ke Data Pembeli <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="js/simulation.js"></script>
+    <script>
+        let selectedCategory = '';
+        let unitPrice = 0;
+
+        function selectTicket(category, price, element) {
+            selectedCategory = category;
+            unitPrice = price;
+            
+            // UI Update
+            document.querySelectorAll('.ticket-card').forEach(card => card.classList.remove('active'));
+            element.classList.add('active');
+            
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const qty = document.getElementById('qty').value;
+            const total = unitPrice * qty;
+            document.getElementById('display-total').innerText = 'Rp ' + total.toLocaleString('id-ID');
+        }
+
+        function proceedToBuyer() {
+            if (!selectedCategory) {
+                Simulation.showToast('Silakan pilih kategori tiket terlebih dahulu!');
+                return;
+            }
+            
+            const qty = document.getElementById('qty').value;
+            Simulation.captureData({
+                ticket_category: selectedCategory,
+                ticket_qty: qty,
+                total_amount: unitPrice * qty
+            });
+            
+            window.location.href = 'buyer.html';
+        }
+    </script>
+</body>
+</html>

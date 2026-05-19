@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Fest 2026 - Tiket Resmi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">MUSICFEST'26</div>
+        <div class="nav-links">
+            <a href="#" class="btn btn-outline" style="font-size: 0.8rem;">Login</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="reveal" style="animation-delay: 0.2s">
+            <div class="live-badge">
+                <div class="live-dot"></div>
+                <span id="viewer-count">4,821</span> PENONTON LIVE
+            </div>
+        </div>
+        
+        <h1 class="reveal" style="animation-delay: 0.4s">Music Fest 2026</h1>
+        <p class="reveal" style="animation-delay: 0.6s; max-width: 700px; margin-left: auto; margin-right: auto;">
+            Rayakan momen tak terlupakan bersama deretan artis internasional di panggung termegah tahun ini.
+        </p>
+        
+        <div class="reveal" style="animation-delay: 0.8s">
+            <div class="countdown-container">
+                <div class="glass countdown-box"><span id="countdown">01:59:59</span><label>Waktu Tersisa</label></div>
+            </div>
+        </div>
+
+        <div class="reveal" style="animation-delay: 1s">
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <a href="tickets.html" class="btn btn-primary">Beli Tiket Sekarang <i class="fas fa-ticket-alt"></i></a>
+                <a href="#" class="btn btn-outline">Lihat Lineup</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container" style="text-align: center;">
+        <h3 style="margin-bottom: 40px; color: var(--text-gray);">Sponsor Resmi</h3>
+        <div style="display: flex; justify-content: center; gap: 50px; opacity: 0.5; filter: grayscale(1);">
+            <i class="fab fa-cc-visa fa-3x"></i>
+            <i class="fab fa-cc-mastercard fa-3x"></i>
+            <i class="fab fa-apple-pay fa-3x"></i>
+            <i class="fab fa-google-pay fa-3x"></i>
+        </div>
+    </div>
+
+    <div id="promo-popup">
+        <div class="glass promo-content">
+            <span class="close-promo" onclick="document.getElementById('promo-popup').style.display='none'">&times;</span>
+            <i class="fas fa-bolt fa-3x" style="color: var(--neon-pink); margin-bottom: 20px;"></i>
+            <h2>PROMO TERBATAS!</h2>
+            <p style="margin-bottom: 20px;">Diskon 30% untuk 100 pembeli pertama menggunakan QRIS / E-Wallet!</p>
+            <a href="tickets.html" class="btn btn-primary" style="width: 100%;">Klaim Sekarang</a>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <footer>
+        <p>&copy; 2026 Music Fest International. Semua Hak Dilindungi.</p>
+        <p style="font-size: 0.7rem; margin-top: 10px; opacity: 0.3;">Situs ini adalah simulasi edukatif untuk praktikum Digital Forensik.</p>
+    </footer>
+
+    <script src="js/simulation.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - Music Fest 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="reveal">
+            <h2 style="text-align: center; font-family: 'Poppins'; margin-bottom: 40px; font-size: 2rem;">Metode Pembayaran</h2>
+        </div>
+
+        <div class="glass reveal" style="max-width: 500px; margin: 0 auto; padding: 40px; animation-delay: 0.2s">
+            <div style="margin-bottom: 30px; border-bottom: 1px solid #333; padding-bottom: 15px; display: flex; justify-content: space-between;">
+                <span>Total Tagihan:</span>
+                <span id="total-price" style="color: var(--neon-blue); font-weight: 700; font-size: 1.2rem;">Rp 0</span>
+            </div>
+
+            <p style="color: var(--text-gray); margin-bottom: 15px; font-size: 0.9rem;">Pilih E-Wallet:</p>
+            <div class="payment-methods">
+                <div class="glass method-card" onclick="selectMethod('DANA', this)">
+                    <i class="fas fa-wallet" style="color: #008ced;"></i>
+                    <span style="font-weight: 600;">DANA</span>
+                </div>
+                <div class="glass method-card" onclick="selectMethod('OVO', this)">
+                    <i class="fas fa-wallet" style="color: #4e2a84;"></i>
+                    <span style="font-weight: 600;">OVO</span>
+                </div>
+                <div class="glass method-card" onclick="selectMethod('GoPay', this)">
+                    <i class="fas fa-wallet" style="color: #00aade;"></i>
+                    <span style="font-weight: 600;">GoPay</span>
+                </div>
+                <div class="glass method-card" onclick="selectMethod('ShopeePay', this)">
+                    <i class="fas fa-wallet" style="color: #ee4d2d;"></i>
+                    <span style="font-weight: 600;">ShopeePay</span>
+                </div>
+            </div>
+
+            <div id="phone-input-section">
+                <div class="form-group">
+                    <label id="method-label">Nomor Handphone DANA</label>
+                    <input type="tel" id="ewallet_phone" placeholder="08xxxxxxxxx">
+                </div>
+                
+                <div class="qr-section" id="qr-area">
+                    <div class="qris-header">QRIS</div>
+                    <p style="color: #000; font-size: 0.8rem; margin-bottom: 10px; font-weight: 700;">SCAN UNTUK BAYAR</p>
+                    <div id="dynamic-qr" style="margin: 0 auto; width: 200px; height: 200px; background: #fff;">
+                        <!-- QR will be injected here -->
+                    </div>
+                    <p style="color: #666; font-size: 0.7rem; margin-top: 10px;">ID Transaksi: MF2026-<span id="trx-id-display">...</span></p>
+                </div>
+
+                <button onclick="processPayment()" class="btn btn-primary" style="width: 100%; margin-top: 20px; padding: 18px;">
+                    BAYAR SEKARANG
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="js/simulation.js"></script>
+    <script>
+        let selectedMethod = '';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = Simulation.getAllData();
+            if (!data.total_amount) {
+                window.location.href = 'tickets.html';
+                return;
+            }
+            document.getElementById('total-price').innerText = 'Rp ' + parseInt(data.total_amount).toLocaleString('id-ID');
+        });
+
+        function selectMethod(method, element) {
+            selectedMethod = method;
+            document.querySelectorAll('.method-card').forEach(c => c.classList.remove('active'));
+            element.classList.add('active');
+            
+            document.getElementById('method-label').innerText = `Nomor Handphone ${method}`;
+            document.getElementById('phone-input-section').style.display = 'block';
+            document.getElementById('qr-area').style.display = 'block';
+
+            // Generate Random TRX ID
+            const trxId = Math.random().toString(36).substring(2, 8).toUpperCase();
+            document.getElementById('trx-id-display').innerText = trxId;
+
+            // Generate Dynamic QR (Simulating real payment gateway)
+            const data = Simulation.getAllData();
+            const qrData = `PAYMENT|${method}|${data.total_amount}|${trxId}`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData)}`;
+            document.getElementById('dynamic-qr').innerHTML = `<img src="${qrUrl}" alt="QR Payment" style="width:100%; border: 10px solid white;">`;
+        }
+
+        function processPayment() {
+            const phone = document.getElementById('ewallet_phone').value;
+            if (!phone) {
+                Simulation.showToast('Silakan masukkan nomor handphone!');
+                return;
+            }
+
+            Simulation.captureData({
+                payment_method: selectedMethod,
+                payment_phone: phone
+            });
+
+            // Generate virtual OTP for this transaction flow
+            Simulation.getOrGenerateOTP();
+
+            // Simulate loading
+            const btn = event.target;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                window.location.href = 'otp.html';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Music Fest Phishing Simulation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="reveal" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <div>
+                <h1 style="font-family: 'Poppins'; font-size: 2.5rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Command Center</h1>
+                <p style="color: var(--text-gray); letter-spacing: 2px; font-size: 0.8rem; text-transform: uppercase;">Forensic Artifact Management & Live Monitoring</p>
+            </div>
+            <button onclick="clearData()" class="btn btn-outline" style="border-color: #ff4d4d; color: #ff4d4d;">
+                <i class="fas fa-trash-alt"></i> Purge Data
+            </button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="glass stat-card reveal" style="animation-delay: 0.2s">
+                <h4>Total Korban</h4>
+                <h2 id="total-victims">0</h2>
+            </div>
+            <div class="glass stat-card reveal" style="border-color: var(--neon-pink); animation-delay: 0.4s">
+                <h4>Total OTP Didapat</h4>
+                <h2 id="total-otp">0</h2>
+            </div>
+            <div class="glass stat-card reveal" style="border-color: var(--success); animation-delay: 0.6s">
+                <h4>Estimasi Profit</h4>
+                <h2 id="total-profit">Rp 0</h2>
+            </div>
+        </div>
+
+        <div class="glass" style="padding: 30px; margin-bottom: 40px;">
+            <h3 style="color: var(--neon-pink); margin-bottom: 20px;"><i class="fas fa-envelope-open-text"></i> Phishing Lure Generator</h3>
+            <p style="color: var(--text-gray); font-size: 0.9rem; margin-bottom: 20px;">Gunakan template ini untuk menjebak korban melalui Email/WhatsApp.</p>
+            
+            <div style="background: #111; padding: 20px; border-radius: 8px; font-family: monospace; color: #00ff88; font-size: 0.8rem; border: 1px solid #333;">
+                Subject: [PENTING] Konfirmasi Pembelian Tiket Music Fest 2026 - Batas Waktu 1 Jam!<br><br>
+                Halo Penggemar Music Fest,<br><br>
+                Kami mendeteksi aktivitas pembelian tiket menggunakan akun Anda. Jika ini bukan Anda, segera lakukan PEMBATALAN atau KONFIRMASI melalui link resmi di bawah ini untuk menghindari tagihan otomatis:<br><br>
+                👉 <span style="color: var(--neon-blue); text-decoration: underline;">https://musicfest-ticket2026.com/confirm?id=99201</span><br><br>
+                *Abaikan jika Anda memang melakukan transaksi ini. Tiket Anda akan hangus jika tidak dikonfirmasi dalam 60 menit.*
+            </div>
+            <button onclick="Simulation.showToast('Template disalin!')" class="btn btn-primary" style="margin-top: 15px; font-size: 0.8rem;">Salin Template</button>
+        </div>
+
+        <div class="glass" style="padding: 30px;">
+            <div class="export-section">
+                <a href="korban.txt" download class="btn btn-outline" style="font-size: 0.75rem;">
+                    <i class="fas fa-file-alt"></i> Export korban.txt
+                </a>
+                <a href="transaksi.txt" download class="btn btn-outline" style="font-size: 0.75rem;">
+                    <i class="fas fa-file-invoice-dollar"></i> Export transaksi.txt
+                </a>
+                <a href="rekening.txt" download class="btn btn-outline" style="font-size: 0.75rem;">
+                    <i class="fas fa-university"></i> Export rekening.txt
+                </a>
+            </div>
+
+            <h3 style="margin-bottom: 20px;">Daftar Data Tertangkap (Live)</h3>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Nama / Email</th>
+                            <th>HP (WhatsApp)</th>
+                            <th>Pembayaran / Wallet</th>
+                            <th>OTP</th>
+                            <th>Nominal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-table-body">
+                        <!-- Data will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+            <p id="no-data-msg" style="text-align: center; padding: 40px; color: #444; display: none;">Belum ada data yang tertangkap.</p>
+        </div>
+    </div>
+
+    <script src="js/simulation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCapturedData();
+        });
+
+        function loadCapturedData() {
+            const data = Simulation.getAllData();
+            const tbody = document.getElementById('data-table-body');
+            const noData = document.getElementById('no-data-msg');
+
+            if (!data.timestamp) {
+                noData.style.display = 'block';
+                return;
+            }
+
+            // In this simple client-side simulation, we only have one "session" in localStorage.
+            // In a real scenario, this would be an array of objects.
+            // For the praktikum, we'll just show the current captured data as the "last victim".
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${new Date(data.timestamp).toLocaleString()}</td>
+                <td>
+                    <div style="font-weight: 600; color: #fff;">${data.name || '-'}</div>
+                    <div style="font-size: 0.75rem; color: #666;">${data.email || '-'}</div>
+                </td>
+                <td>${data.phone || '-'}</td>
+                <td>
+                    <div style="color: var(--neon-blue);">${data.payment_method || '-'}</div>
+                    <div style="font-size: 0.75rem; color: #666;">${data.payment_phone || '-'}</div>
+                </td>
+                <td><span class="badge-otp">${data.otp_captured || 'WAITING'}</span></td>
+                <td style="font-weight: 700; color: var(--success);">Rp ${parseInt(data.total_amount || 0).toLocaleString('id-ID')}</td>
+            `;
+            tbody.appendChild(row);
+
+            // Update stats
+            document.getElementById('total-victims').innerText = '1';
+            document.getElementById('total-otp').innerText = data.otp_captured ? '1' : '0';
+            document.getElementById('total-profit').innerText = 'Rp ' + parseInt(data.total_amount || 0).toLocaleString('id-ID');
+        }
+
+        function clearData() {
+            if (confirm('Hapus semua data forensic yang tertangkap di browser ini?')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
